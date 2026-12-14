@@ -130,7 +130,6 @@
     }
     .btn-print:hover { opacity: 0.92; }
     section { margin-bottom: 28px; }
-    section:last-of-type { margin-bottom: 0; }
     h2 {
       font-size: 15px;
       text-transform: uppercase;
@@ -141,7 +140,6 @@
       margin-bottom: 14px;
     }
     .item { margin-bottom: 18px; }
-    .item:last-child { margin-bottom: 0; }
     .item-header {
       display: flex;
       justify-content: space-between;
@@ -154,6 +152,19 @@
     .item-sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
     ul { padding-left: 20px; color: #334155; font-size: 15px; }
     li { margin-bottom: 6px; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .skill-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
     @media (max-width: 640px) {
       .container { padding: 24px 18px; }
       .hero-left { flex-direction: column; align-items: center; text-align: center; }
@@ -175,14 +186,14 @@
           <img
             id="big-photo-img"
             class="big-photo-img"
-            src="./avatar.png"
+            src="./photo.jpg"
             alt="Profile Photo"
           />
           <div id="big-photo-fallback" class="big-photo-fallback">CV</div>
         </div>
 
         <div>
-          <h1 id="name">HỌ VÀ TÊN CỦA BẠN</h1>
+          <h1 id="name">ĐẶNG PHƯƠNG ĐÔNG</h1>
           <div class="role" id="role">System &amp; Infrastructure Engineer</div>
           <div class="contact">
             <span id="location">📍 Hà Nội, Việt Nam</span>
@@ -208,6 +219,28 @@
         Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp
         (Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).
       </p>
+    </section>
+
+    <section>
+      <h2 id="sec-skills">Kỹ năng kỹ thuật</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <strong id="skill-1-title">Virtualization &amp; Storage</strong>
+          <span id="skill-1-body">VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM</span>
+        </div>
+        <div class="skill-box">
+          <strong id="skill-2-title">OS &amp; Core Services</strong>
+          <span id="skill-2-body">Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy</span>
+        </div>
+        <div class="skill-box">
+          <strong id="skill-3-title">Cloud, Container &amp; IaC</strong>
+          <span id="skill-3-body">Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh</span>
+        </div>
+        <div class="skill-box">
+          <strong id="skill-4-title">Ngôn ngữ &amp; Giao tiếp</strong>
+          <span id="skill-4-body">Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản</span>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -239,7 +272,7 @@
   </div>
 
   <script>
-    const PHOTO_SRC = "./avatar.png";
+    const PHOTO_SRC = "./photo.jpg";
     const PHOTO_INITIALS = "CV";
 
     const translations = {
@@ -253,6 +286,15 @@
         summaryText:
           "Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp " +
           "(Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).",
+        secSkills: "Kỹ năng kỹ thuật",
+        skill1Title: "Virtualization & Storage",
+        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
+        skill2Title: "OS & Core Services",
+        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
+        skill3Title: "Cloud, Container & IaC",
+        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
+        skill4Title: "Ngôn ngữ & Giao tiếp",
+        skill4Body: "Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản",
         secExp: "Kinh nghiệm làm việc",
         exp1Role: "System Engineer — Tên Công Ty",
         exp1Time: "2022 – Hiện tại",
@@ -277,6 +319,15 @@
         summaryText:
           "System Engineer with 4+ years of experience operating, optimizing, and troubleshooting enterprise IT infrastructure " +
           "(physical servers, VMware virtualization, SAN storage, Linux/Windows Server, and infrastructure automation).",
+        secSkills: "Technical Skills",
+        skill1Title: "Virtualization & Storage",
+        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
+        skill2Title: "OS & Core Services",
+        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
+        skill3Title: "Cloud, Container & IaC",
+        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
+        skill4Title: "Languages",
+        skill4Body: "Technical English, Basic Conversational Mandarin",
         secExp: "Work Experience",
         exp1Role: "System Engineer — Company Name",
         exp1Time: "2022 – Present",
@@ -292,6 +343,21 @@
         edu1Major: "B.Sc. in Information Technology / Information Systems"
       }
     };
+
+    function initBigPhoto() {
+      const box = document.getElementById("big-photo-box");
+      const img = document.getElementById("big-photo-img");
+      const fallback = document.getElementById("big-photo-fallback");
+      if (!box || !img || !fallback) return;
+      fallback.textContent = PHOTO_INITIALS;
+      if (!PHOTO_SRC) {
+        box.classList.add("no-photo");
+        return;
+      }
+      img.addEventListener("error", () => box.classList.add("no-photo"));
+      img.addEventListener("load", () => box.classList.remove("no-photo"));
+      img.src = PHOTO_SRC;
+    }
 
     function setLanguage(lang) {
       const t = translations[lang] || translations.vi;
@@ -339,6 +405,7 @@
     }
 
     (function initLang() {
+      initBigPhoto();
       let saved = "vi";
       try {
         saved = localStorage.getItem("cv_lang") || "vi";
