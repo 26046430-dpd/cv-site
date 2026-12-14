@@ -186,6 +186,7 @@
             <span id="location">Địa chỉ: Hà Nội, Việt Nam</span>
             <span id="phone" style="flex-basis: 100%;">Điện thoại: 0375181750</span>
             <span>Email: <a href="mailto:dongdp.work@gmail.com">dongdp@gmail.com</a></span>
+            <span>Website: <a href="https://dongdp.me" target="_blank" rel="noopener noreferrer">dongdp.me</a></span>
           </div>
         </div>
       </div>
@@ -227,10 +228,17 @@
       <h2 id="sec-edu">Học vấn</h2>
       <div class="item">
         <div class="item-header">
-          <span id="edu-1-school">Tên Trường Đại Học</span>
-          <span class="item-time" id="edu-1-time">Năm tốt nghiệp</span>
+          <span id="edu-1-school">Đại Học Ngoại Ngữ - Đại Học Quốc Gia Hà Nội</span>
+          <span class="item-time" id="edu-1-time">2026 - Hiện tại</span>
         </div>
-        <div class="item-sub" id="edu-1-major">Chuyên ngành Công nghệ thông tin / Hệ thống thông tin</div>
+        <div class="item-sub" id="edu-1-major">Chuyên ngành Ngôn ngữ Trung Quốc</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span id="edu-2-school">Đại Học Điện Lực</span>
+          <span class="item-time" id="edu-2-time">2018 - 2023</span>
+        </div>
+        <div class="item-sub" id="edu-2-major">Chuyên ngành Quản trị an ninh mạng</div>
       </div>
     </section>
     
@@ -278,9 +286,12 @@
           "Triển khai giám sát tập trung (Zabbix, ELK), sao lưu dữ liệu định kỳ và viết script tự động hóa vận hành."
         ],
         secEdu: "Học vấn",
-        edu1School: "Tên Trường Đại Học",
-        edu1Time: "Năm tốt nghiệp",
-        edu1Major: "Chuyên ngành Công nghệ thông tin / Hệ thống thông tin",
+        edu1School: "Đại Học Ngoại Ngữ - Đại Học Quốc Gia Hà Nội",
+        edu1Time: "2026 - Hiện tại",
+        edu1Major: "Ngôn ngữ Trung Quốc",
+        edu2School: "Đại Học Điện Lực",
+        edu2Time: "2018 - 2023",
+        edu2Major: "Kỹ sư Quản trị an ninh mạng",
         eduLang: "Ngoại ngữ",
         lang1Uage: "Tiếng Trung",
         lang1Cert: "HSK4",
@@ -308,9 +319,12 @@
           "Implemented centralized monitoring (Zabbix, ELK), backup routines, and operational automation scripts."
         ],
         secEdu: "Education",
-        edu1School: "University Name",
-        edu1Time: "Graduation Year",
-        edu1Major: "B.Sc. in Information Technology / Information Systems",
+        edu1School: "University of Languages and International Studies – VNU, Ha Noi",
+        edu1Time: "2026 - Present",
+        edu1Major: "B.Sc. in Chinese Language",
+        edu2School: "Electric Power University, Ha Noi",
+        edu2Time: "2018 - 2023",
+        edu2Major: "B.Eng. in Information Technology",
         eduLang: "Language",
         lang1Uage: "Chinese",
         lang1Cert: "HSK4",
@@ -362,6 +376,9 @@
       document.getElementById("edu-1-school").textContent = t.edu1School;
       document.getElementById("edu-1-time").textContent = t.edu1Time;
       document.getElementById("edu-1-major").textContent = t.edu1Major;
+      document.getElementById("edu-2-school").textContent = t.edu2School;
+      document.getElementById("edu-2-time").textContent = t.edu2Time;
+      document.getElementById("edu-2-major").textContent = t.edu2Major;
       
       document.getElementById("sec-lang").textContent = t.secLang;
       document.getElementById("lang-1-uage").textContent = t.lang1Uage;
