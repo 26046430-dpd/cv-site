@@ -6,7 +6,7 @@
   <title id="page-title">Dang Phuong Dong — System &amp; Infrastructure Engineer</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
@@ -14,62 +14,115 @@
       --accent-soft: #eff6ff;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 32px 16px;
+      padding: 28px 16px;
     }
-    .container {
+    .sheet {
       max-width: 880px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 40px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      padding: 36px 40px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
-    header {
+    .top-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 22px;
-      margin-bottom: 26px;
+      gap: 24px;
       flex-wrap: wrap;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
     }
-    h1 {
+    .profile-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 22px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .photo-box {
+      width: 148px;
+      height: 184px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      position: relative;
+    }
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .photo-box.no-photo .photo-img {
+      display: none;
+    }
+    .photo-box.no-photo .photo-fallback {
+      display: flex;
+    }
+    .full-name {
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
       text-transform: uppercase;
+      color: var(--text);
     }
-    .role {
+    .job-title {
       font-size: 15px;
-      color: var(--accent);
       font-weight: 600;
+      color: var(--accent);
       margin-top: 4px;
     }
-    .contact {
+    .meta-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 18px;
       margin-top: 12px;
       font-size: 14px;
       color: var(--muted);
     }
-    .contact a { color: var(--muted); text-decoration: none; }
-    .contact a:hover { color: var(--accent); text-decoration: underline; }
-    .actions {
+    .meta-line a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .meta-line a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .toolbar {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .lang-switch {
+    .lang-group {
       display: inline-flex;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -80,7 +133,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 8px 12px;
+      padding: 7px 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -89,179 +142,184 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
-    .btn-print {
-      background: var(--accent);
-      color: #fff;
+    .print-btn {
       border: none;
-      padding: 8px 15px;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 14px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-print:hover { opacity: 0.92; }
-    section { margin-bottom: 26px; }
-    h2 {
-      font-size: 14px;
+    .print-btn:hover {
+      opacity: 0.92;
+    }
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    p.summary {
-      font-size: 15px;
+    .summary-copy {
+      font-size: 14.5px;
       color: #334155;
-      text-align: justify;
     }
-    .item { margin-bottom: 16px; }
-    .item-header {
+    .exp-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .exp-company {
+      font-size: 16px;
       font-weight: 700;
-      font-size: 15.5px;
+      color: var(--text);
     }
-    .item-time {
-      color: var(--muted);
-      font-weight: 600;
+    .exp-period {
       font-size: 13.5px;
-    }
-    .item-sub {
+      font-weight: 600;
       color: var(--muted);
-      font-size: 14px;
-      margin-top: 2px;
-      margin-bottom: 8px;
     }
-    ul {
+    .bullet-list {
       padding-left: 20px;
       color: #334155;
       font-size: 14.5px;
     }
-    li { margin-bottom: 6px; }
-    .two-col {
+    .bullet-list li {
+      margin-bottom: 6px;
+    }
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
-    .box {
-      background: var(--bg);
+    .info-card {
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-size: 14px;
     }
-    .box strong {
+    .info-card strong {
       display: block;
       font-size: 14.5px;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .box span { color: var(--muted); }
+    .info-card .sub {
+      color: #334155;
+      margin-bottom: 2px;
+    }
+    .info-card .time {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 24px 18px;
+      }
+      .profile-block {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .meta-line {
+        justify-content: center;
+      }
+      .toolbar {
+        width: 100%;
+        justify-content: center;
+      }
+      .full-name {
+        font-size: 23px;
+      }
+    }
     @media print {
-      body { background: #fff; padding: 0; }
-      .container { border: none; box-shadow: none; padding: 0; }
-      .actions { display: none; }
-      p.summary { text-align: left; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .toolbar {
+        display: none;
+      }
+      .photo-box {
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1 id="name">DANG PHUONG DONG</h1>
-        <div class="role" id="role">System Admin / System &amp; Infrastructure Engineer</div>
-        <div class="contact">
-          <span id="address">Ha Noi, Viet Nam</span>
-          <span><a href="tel:+84375181750">+84 375181750</a></span>
-          <span><a href="mailto:dongdp.work@gmail.com">dongdp.work@gmail.com</a></span>
-          <span><a href="https://dongdangit.blogspot.com" target="_blank" rel="noopener noreferrer">dongdangit.blogspot.com</a></span>
+  <main class="sheet">
+    <header class="top-header">
+      <div class="profile-block">
+        <div id="photo-box" class="photo-box">
+          <img
+            id="photo-img"
+            class="photo-img"
+            src="./photo.jpg"
+            alt="Dang Phuong Dong"
+          />
+          <div id="photo-fallback" class="photo-fallback">DPD</div>
+        </div>
+
+        <div>
+          <h1 class="full-name" id="cv-name">DANG PHUONG DONG</h1>
+          <div class="job-title" id="cv-role">System Admin / System &amp; Infrastructure Engineer</div>
+          <div class="meta-line">
+            <span id="cv-address">Ha Noi, Viet Nam</span>
+            <a href="tel:+84375181750">+84 375181750</a>
+            <a href="mailto:dongdp.work@gmail.com">dongdp.work@gmail.com</a>
+            <a href="https://dongdangit.blogspot.com" target="_blank" rel="noopener noreferrer">dongdangit.blogspot.com</a>
+          </div>
         </div>
       </div>
 
-      <div class="actions">
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
-          <button type="button" id="btn-vi" class="lang-btn" onclick="setLang('vi')">VI</button>
+      <div class="toolbar">
+        <div class="lang-group" role="group" aria-label="Language toggle">
+          <button type="button" id="lang-en" class="lang-btn active">EN</button>
+          <button type="button" id="lang-vi" class="lang-btn">VI</button>
         </div>
-        <button type="button" id="btn-print" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" id="print-btn" class="print-btn">Print / Save PDF</button>
       </div>
     </header>
 
-    <section>
-      <h2 id="sec-summary">PROFESSIONAL SUMMARY</h2>
-      <p class="summary" id="summary-text">
-        System Engineer with over 4 years of experience in administering, operating, optimizing, and troubleshooting
-        enterprise IT infrastructure and network systems. Proficient in managing, tuning, and troubleshooting Linux
-        and Windows environments, with solid networking knowledge and hands-on experience in deploying and operating
-        VMware virtualization. Eager to join an international workplace to leverage foreign language skills while
-        deepening server and infrastructure expertise.
-      </p>
+    <section class="section">
+      <h2 class="section-title" id="sec-summary">PROFESSIONAL SUMMARY</h2>
+      <p class="summary-copy" id="summary-body"></p>
     </section>
 
-    <section>
-      <h2 id="sec-exp">WORK EXPERIENCE</h2>
-      <div class="item">
-        <div class="item-header">
-          <span id="exp-title">System Admin, FPT Securities Joint Stock Company</span>
-          <span class="item-time" id="exp-time">08/2022 - Present</span>
-        </div>
-        <ul id="exp-bullets" style="margin-top: 8px;"></ul>
+    <section class="section">
+      <h2 class="section-title" id="sec-exp">WORK EXPERIENCE</h2>
+      <div class="exp-row">
+        <span class="exp-company" id="exp-company">System Admin, FPT Securities Joint Stock Company</span>
+        <span class="exp-period" id="exp-period">08/2022 - Present</span>
       </div>
+      <ul class="bullet-list" id="exp-list"></ul>
     </section>
 
-    <section>
-      <h2 id="sec-edu">EDUCATION</h2>
-      <div class="two-col">
-        <div class="box">
-          <strong id="edu-1-title">Chinese Language</strong>
-          <div id="edu-1-school">University of Languages and International Studies - VNU, Ha Noi</div>
-          <span id="edu-1-time">2026 - Present</span>
+    <section class="section" style="margin-bottom: 0;">
+      <h2 class="section-title" id="sec-edu">EDUCATION</h2>
+      <div class="cards-grid">
+        <div class="info-card">
+          <strong id="edu1-title">Chinese Language</strong>
+          <div class="sub" id="edu1-school">University of Languages and International Studies - VNU, Ha Noi</div>
+          <div class="time" id="edu1-time">2026 - Present</div>
         </div>
-        <div class="box">
-          <strong id="edu-2-title">Information Technology</strong>
-          <div id="edu-2-school">Electric Power University, Ha Noi</div>
-          <span id="edu-2-time">2018 - 2023</span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2 id="sec-lang">LANGUAGE</h2>
-      <div class="two-col">
-        <div class="box">
-          <strong id="lang-zh-title">Chinese</strong>
-          <span id="lang-zh-level">HSK4</span>
-        </div>
-        <div class="box">
-          <strong id="lang-en-title">English</strong>
-          <span id="lang-en-level">Read/write technical documentation</span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const DATA = {
-      en: {
-        pageTitle: "Dang Phuong Dong — System & Infrastructure Engineer",
-        name: "DANG PHUONG DONG",
-        role: "System Admin / System & Infrastructure Engineer",
-        address: "Ha Noi, Viet Nam",
-        printBtn: "Print / Save PDF",
-        secSummary: "PROFESSIONAL SUMMARY",
-        summaryText:
-          "System Engineer with over 4 years of experience in administering, operating, optimizing, and troubleshooting " +
-          "enterprise IT infrastructure and network systems. Proficient in managing, tuning, and troubleshooting Linux " +
-          "and Windows environments, with solid networking knowledge and hands-on experience in deploying and operating " +
-          "VMware virtualization. Eager to join an international workplace to leverage foreign language skills while " +
-          "deepening server and infrastructure expertise.",
-        secExp: "WORK EXPERIENCE",
-        expTitle: "System Admin, FPT Securities Joint Stock Company",
-        expTime: "08/2022 - Present",
-        expBullets: [
-          "Set up and configured BIOS, ILO/IDRAC, RAID, firmware, storage, and networking; installed operating systems on physical servers. Monitored and troubleshot hardware issues,
+        <div class="info-card">
+          <strong id
