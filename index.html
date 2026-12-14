@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Họ và Tên — System &amp; Infrastructure Engineer</title>
+  <title id="page-title">CV — Dongdp</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -183,10 +183,9 @@
           <h1 id="name">ĐẶNG PHƯƠNG ĐÔNG</h1>
           <div class="role" id="role">System &amp; Infrastructure Engineer</div>
           <div class="contact">
-            <span id="location">📍 Hà Nội, Việt Nam</span>
-            <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
-            <span>🔗 <a href="https://github.com/username" target="_blank" rel="noopener noreferrer">github.com/username</a></span>
-            <span>💼 <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer">linkedin.com/in/username</a></span>
+            <span id="location">Địa chỉ: Hà Nội, Việt Nam</span>
+            <span id="phone">Điện thoại: 0375181750</span>
+            <span>Email: <a href="mailto:dongdp.work@gmail.com">dongdp@gmail.com</a></span>
           </div>
         </div>
       </div>
@@ -259,18 +258,19 @@
 
     const translations = {
       vi: {
-        pageTitle: "Họ và Tên — System & Infrastructure Engineer",
-        name: "HỌ VÀ TÊN CỦA BẠN",
+        pageTitle: "CV — Dongdp",
+        name: "ĐẶNG PHƯƠNG ĐÔNG",
         role: "System & Infrastructure Engineer",
-        location: "📍 Hà Nội, Việt Nam",
+        location: "Địa chỉ: Hà Nội, Việt Nam",
+        phone: "0375181750",
         printBtn: "In / Lưu PDF",
         secSummary: "Tóm tắt chuyên môn",
         summaryText:
           "Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp " +
           "(Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).",
         secExp: "Kinh nghiệm làm việc",
-        exp1Role: "System Engineer — Tên Công Ty",
-        exp1Time: "2022 – Hiện tại",
+        exp1Role: "System Engineer — Công Ty Cổ Phần Chứng Khoán FPT",
+        exp1Time: "08/2022 – Hiện tại",
         exp1Sub: "Vận hành hạ tầng hệ thống lõi & lưu trữ doanh nghiệp",
         exp1Bullets: [
           "Quản trị và giám sát hệ thống máy chủ vật lý, cụm ảo hóa VMware ESXi/vCenter và VDI.",
@@ -288,10 +288,11 @@
         lang2Cert: "Đọc hiểu tốt tài liệu kỹ thuật"
       },
       en: {
-        pageTitle: "Your Full Name — System & Infrastructure Engineer",
-        name: "YOUR FULL NAME",
+        pageTitle: "CV — Dongdp",
+        name: "DANG PHUONG DONG",
         role: "System & Infrastructure Engineer",
-        location: "📍 Hanoi, Vietnam",
+        location: "Address: Hanoi, Vietnam",
+        phone: "+84 375181750",
         printBtn: "Print / Save PDF",
         secSummary: "Professional Summary",
         summaryText:
@@ -340,6 +341,7 @@
       document.getElementById("name").textContent = t.name;
       document.getElementById("role").textContent = t.role;
       document.getElementById("location").textContent = t.location;
+      document.getElementById("phone").textContent = t.phone;
       document.getElementById("btn-print").textContent = t.printBtn;
       document.getElementById("sec-summary").textContent = t.secSummary;
       document.getElementById("summary-text").textContent = t.summaryText;
