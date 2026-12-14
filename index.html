@@ -281,10 +281,11 @@
         edu1School: "Tên Trường Đại Học",
         edu1Time: "Năm tốt nghiệp",
         edu1Major: "Chuyên ngành Công nghệ thông tin / Hệ thống thông tin",
-        lang-1-uage: "Tiếng Trung",
-        lang-1-cert: "HSK4",
-        lang-2-uage: "Tiếng Anh",
-        lang-2-cert: "Đọc hiểu tốt tài liệu kỹ thuật"
+        eduLang: "Ngoại ngữ",
+        lang1Uage: "Tiếng Trung",
+        lang1Cert: "HSK4",
+        lang2Uage: "Tiếng Anh",
+        lang2Cert: "Đọc hiểu tốt tài liệu kỹ thuật"
       },
       en: {
         pageTitle: "Your Full Name — System & Infrastructure Engineer",
@@ -309,10 +310,11 @@
         edu1School: "University Name",
         edu1Time: "Graduation Year",
         edu1Major: "B.Sc. in Information Technology / Information Systems",
-        lang-1-uage: "Chinese",
-        lang-1-cert: "HSK4",
-        lang-2-uage: "English",
-        lang-2-cert: "Read/write technical documentation"
+        eduLang: "Language",
+        lang1Uage: "Chinese",
+        lang1Cert: "HSK4",
+        lang2Uage: "English",
+        lang2Cert: "Read/write technical documentation"
       }
     };
 
@@ -359,10 +361,11 @@
       document.getElementById("edu-1-time").textContent = t.edu1Time;
       document.getElementById("edu-1-major").textContent = t.edu1Major;
       
-      document.getElementById("lang-1-uage").textContent = t.secEdu;
-      document.getElementById("lang-1-cert").textContent = t.edu1School;
-      document.getElementById("lang-2-uage").textContent = t.edu1Time;
-      document.getElementById("lang-2-cert").textContent = t.edu1Major;
+      document.getElementById("sec-lang").textContent = t.secLang;
+      document.getElementById("lang-1-uage").textContent = t.lang1Uage;
+      document.getElementById("lang-1-cert").textContent = t.lang1Cert;
+      document.getElementById("lang-2-uage").textContent = t.lang2Uage;
+      document.getElementById("lang-2-cert").textContent = t.lang2Cert;
       
       document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
