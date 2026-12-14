@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Họ và Tên — System & Infrastructure Engineer</title>
+  <title id="page-title">Họ và Tên — System &amp; Infrastructure Engineer</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -23,7 +23,7 @@
       padding: 32px 16px;
     }
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -35,12 +35,50 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 24px;
       border-bottom: 2px solid var(--border);
       padding-bottom: 24px;
       margin-bottom: 28px;
       flex-wrap: wrap;
     }
+    .hero-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .big-photo-box {
+      width: 180px;
+      height: 230px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+    }
+    .big-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .big-photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .big-photo-box.no-photo .big-photo-img { display: none; }
+    .big-photo-box.no-photo .big-photo-fallback { display: flex; }
     .actions {
       display: flex;
       align-items: center;
@@ -127,24 +165,42 @@
       font-size: 14px;
     }
     .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+    @media (max-width: 640px) {
+      .container { padding: 24px 18px; }
+      .hero-left { flex-direction: column; align-items: center; text-align: center; }
+      .contact { justify-content: center; }
+    }
     @media print {
       body { background: #fff; padding: 0; }
       .container { border: none; box-shadow: none; padding: 0; }
       .actions { display: none; }
+      .big-photo-box { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1 id="name">HỌ VÀ TÊN CỦA BẠN</h1>
-        <div class="role" id="role">System &amp; Infrastructure Engineer</div>
-        <div class="contact">
-          <span id="location">📍 Hà Nội, Việt Nam</span>
-          <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
-          <span>🔗 <a href="https://github.com/username" target="_blank" rel="noopener noreferrer">github.com/username</a></span>
-          <span>💼 <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer">linkedin.com/in/username</a></span>
+      <div class="hero-left">
+        <div id="big-photo-box" class="big-photo-box">
+          <img
+            id="big-photo-img"
+            class="big-photo-img"
+            src="./photo.jpg"
+            alt="Profile Photo"
+          />
+          <div id="big-photo-fallback" class="big-photo-fallback">CV</div>
+        </div>
+
+        <div>
+          <h1 id="name">HỌ VÀ TÊN CỦA BẠN</h1>
+          <div class="role" id="role">System &amp; Infrastructure Engineer</div>
+          <div class="contact">
+            <span id="location">📍 Hà Nội, Việt Nam</span>
+            <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
+            <span>🔗 <a href="https://github.com/username" target="_blank" rel="noopener noreferrer">github.com/username</a></span>
+            <span>💼 <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer">linkedin.com/in/username</a></span>
+          </div>
         </div>
       </div>
 
@@ -216,6 +272,9 @@
   </div>
 
   <script>
+    const PHOTO_SRC = "./photo.jpg";
+    const PHOTO_INITIALS = "CV";
+
     const translations = {
       vi: {
         pageTitle: "Họ và Tên — System & Infrastructure Engineer",
@@ -285,6 +344,21 @@
       }
     };
 
+    function initBigPhoto() {
+      const box = document.getElementById("big-photo-box");
+      const img = document.getElementById("big-photo-img");
+      const fallback = document.getElementById("big-photo-fallback");
+      if (!box || !img || !fallback) return;
+      fallback.textContent = PHOTO_INITIALS;
+      if (!PHOTO_SRC) {
+        box.classList.add("no-photo");
+        return;
+      }
+      img.addEventListener("error", () => box.classList.add("no-photo"));
+      img.addEventListener("load", () => box.classList.remove("no-photo"));
+      img.src = PHOTO_SRC;
+    }
+
     function setLanguage(lang) {
       const t = translations[lang] || translations.vi;
       document.documentElement.lang = lang;
@@ -331,6 +405,7 @@
     }
 
     (function initLang() {
+      initBigPhoto();
       let saved = "vi";
       try {
         saved = localStorage.getItem("cv_lang") || "vi";
