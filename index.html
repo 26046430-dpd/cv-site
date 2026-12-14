@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Họ và Tên — System & Infrastructure Engineer</title>
+  <title id="page-title">Dang Phuong Dong — System &amp; Infrastructure Engineer</title>
   <style>
     :root {
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #2563eb;
+      --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --border: #e2e8f0;
     }
@@ -23,7 +23,7 @@
       padding: 32px 16px;
     }
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -37,10 +37,32 @@
       align-items: flex-start;
       gap: 16px;
       border-bottom: 2px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 28px;
+      padding-bottom: 22px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .role {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .contact a { color: var(--muted); text-decoration: none; }
+    .contact a:hover { color: var(--accent); text-decoration: underline; }
     .actions {
       display: flex;
       align-items: center;
@@ -60,77 +82,90 @@
       color: var(--muted);
       padding: 8px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .lang-btn.active {
       background: var(--accent-soft);
       color: var(--accent);
     }
-    h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-    .role { font-size: 16px; color: var(--accent); font-weight: 600; margin-top: 4px; }
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      margin-top: 12px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .contact a { color: var(--muted); text-decoration: none; }
-    .contact a:hover { color: var(--accent); text-decoration: underline; }
     .btn-print {
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 9px 15px;
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
     }
     .btn-print:hover { opacity: 0.92; }
-    section { margin-bottom: 28px; }
+    section { margin-bottom: 26px; }
     h2 {
-      font-size: 15px;
+      font-size: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent);
       border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
       margin-bottom: 14px;
     }
-    .item { margin-bottom: 18px; }
+    p.summary {
+      font-size: 15px;
+      color: #334155;
+      text-align: justify;
+    }
+    .item { margin-bottom: 16px; }
     .item-header {
       display: flex;
       justify-content: space-between;
-      font-weight: 600;
-      font-size: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .item-time { color: var(--muted); font-weight: 500; font-size: 14px; }
-    .item-sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-    ul { padding-left: 20px; color: #334155; font-size: 15px; }
-    li { margin-bottom: 6px; }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      align-items: baseline;
       gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 15.5px;
     }
-    .skill-box {
+    .item-time {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .item-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+    ul {
+      padding-left: 20px;
+      color: #334155;
+      font-size: 14.5px;
+    }
+    li { margin-bottom: 6px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .box {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       font-size: 14px;
     }
-    .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .box strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .box span { color: var(--muted); }
     @media print {
       body { background: #fff; padding: 0; }
       .container { border: none; box-shadow: none; padding: 0; }
       .actions { display: none; }
+      p.summary { text-align: left; }
     }
   </style>
 </head>
@@ -138,205 +173,95 @@
   <div class="container">
     <header>
       <div>
-        <h1 id="name">HỌ VÀ TÊN CỦA BẠN</h1>
-        <div class="role" id="role">System &amp; Infrastructure Engineer</div>
+        <h1 id="name">DANG PHUONG DONG</h1>
+        <div class="role" id="role">System Admin / System &amp; Infrastructure Engineer</div>
         <div class="contact">
-          <span id="location">📍 Hà Nội, Việt Nam</span>
-          <span>✉️ <a href="mailto:email@example.com">email@example.com</a></span>
-          <span>🔗 <a href="https://github.com/username" target="_blank" rel="noopener noreferrer">github.com/username</a></span>
-          <span>💼 <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer">linkedin.com/in/username</a></span>
+          <span id="address">Ha Noi, Viet Nam</span>
+          <span><a href="tel:+84375181750">+84 375181750</a></span>
+          <span><a href="mailto:dongdp.work@gmail.com">dongdp.work@gmail.com</a></span>
+          <span><a href="https://dongdangit.blogspot.com" target="_blank" rel="noopener noreferrer">dongdangit.blogspot.com</a></span>
         </div>
       </div>
 
       <div class="actions">
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" id="btn-vi" class="lang-btn active" onclick="setLanguage('vi')">VI</button>
-          <button type="button" id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
+          <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btn-vi" class="lang-btn" onclick="setLang('vi')">VI</button>
         </div>
-        <button type="button" id="btn-print" class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+        <button type="button" id="btn-print" class="btn-print" onclick="window.print()">Print / Save PDF</button>
       </div>
     </header>
 
     <section>
-      <h2 id="sec-summary">Tóm tắt chuyên môn</h2>
-      <p id="summary-text" style="font-size: 15px; color: #334155;">
-        Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp
-        (Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).
+      <h2 id="sec-summary">PROFESSIONAL SUMMARY</h2>
+      <p class="summary" id="summary-text">
+        System Engineer with over 4 years of experience in administering, operating, optimizing, and troubleshooting
+        enterprise IT infrastructure and network systems. Proficient in managing, tuning, and troubleshooting Linux
+        and Windows environments, with solid networking knowledge and hands-on experience in deploying and operating
+        VMware virtualization. Eager to join an international workplace to leverage foreign language skills while
+        deepening server and infrastructure expertise.
       </p>
     </section>
 
     <section>
-      <h2 id="sec-skills">Kỹ năng kỹ thuật</h2>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <strong id="skill-1-title">Virtualization &amp; Storage</strong>
-          <span id="skill-1-body">VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM</span>
+      <h2 id="sec-exp">WORK EXPERIENCE</h2>
+      <div class="item">
+        <div class="item-header">
+          <span id="exp-title">System Admin, FPT Securities Joint Stock Company</span>
+          <span class="item-time" id="exp-time">08/2022 - Present</span>
         </div>
-        <div class="skill-box">
-          <strong id="skill-2-title">OS &amp; Core Services</strong>
-          <span id="skill-2-body">Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy</span>
+        <ul id="exp-bullets" style="margin-top: 8px;"></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="sec-edu">EDUCATION</h2>
+      <div class="two-col">
+        <div class="box">
+          <strong id="edu-1-title">Chinese Language</strong>
+          <div id="edu-1-school">University of Languages and International Studies - VNU, Ha Noi</div>
+          <span id="edu-1-time">2026 - Present</span>
         </div>
-        <div class="skill-box">
-          <strong id="skill-3-title">Cloud, Container &amp; IaC</strong>
-          <span id="skill-3-body">Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh</span>
-        </div>
-        <div class="skill-box">
-          <strong id="skill-4-title">Ngôn ngữ &amp; Giao tiếp</strong>
-          <span id="skill-4-body">Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản</span>
+        <div class="box">
+          <strong id="edu-2-title">Information Technology</strong>
+          <div id="edu-2-school">Electric Power University, Ha Noi</div>
+          <span id="edu-2-time">2018 - 2023</span>
         </div>
       </div>
     </section>
 
     <section>
-      <h2 id="sec-exp">Kinh nghiệm làm việc</h2>
-      <div class="item">
-        <div class="item-header">
-          <span id="exp-1-role">System Engineer — Tên Công Ty</span>
-          <span class="item-time" id="exp-1-time">2022 – Hiện tại</span>
+      <h2 id="sec-lang">LANGUAGE</h2>
+      <div class="two-col">
+        <div class="box">
+          <strong id="lang-zh-title">Chinese</strong>
+          <span id="lang-zh-level">HSK4</span>
         </div>
-        <div class="item-sub" id="exp-1-sub">Vận hành hạ tầng hệ thống lõi &amp; lưu trữ doanh nghiệp</div>
-        <ul id="exp-1-bullets">
-          <li>Quản trị và giám sát hệ thống máy chủ vật lý, cụm ảo hóa VMware ESXi/vCenter và VDI.</li>
-          <li>Vận hành hệ thống lưu trữ SAN (IBM Storwize / FlashSystem), cấu hình LUN, Zoning và kiểm thử DR/Failover.</li>
-          <li>Triển khai giám sát tập trung (Zabbix, ELK), sao lưu dữ liệu định kỳ và viết script tự động hóa vận hành.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2 id="sec-edu">Học vấn</h2>
-      <div class="item">
-        <div class="item-header">
-          <span id="edu-1-school">Tên Trường Đại Học</span>
-          <span class="item-time" id="edu-1-time">Năm tốt nghiệp</span>
+        <div class="box">
+          <strong id="lang-en-title">English</strong>
+          <span id="lang-en-level">Read/write technical documentation</span>
         </div>
-        <div class="item-sub" id="edu-1-major">Chuyên ngành Công nghệ thông tin / Hệ thống thông tin</div>
       </div>
     </section>
   </div>
 
   <script>
-    const translations = {
-      vi: {
-        pageTitle: "Họ và Tên — System & Infrastructure Engineer",
-        name: "HỌ VÀ TÊN CỦA BẠN",
-        role: "System & Infrastructure Engineer",
-        location: "📍 Hà Nội, Việt Nam",
-        printBtn: "In / Lưu PDF",
-        secSummary: "Tóm tắt chuyên môn",
-        summaryText:
-          "Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp " +
-          "(Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).",
-        secSkills: "Kỹ năng kỹ thuật",
-        skill1Title: "Virtualization & Storage",
-        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
-        skill2Title: "OS & Core Services",
-        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
-        skill3Title: "Cloud, Container & IaC",
-        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
-        skill4Title: "Ngôn ngữ & Giao tiếp",
-        skill4Body: "Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản",
-        secExp: "Kinh nghiệm làm việc",
-        exp1Role: "System Engineer — Tên Công Ty",
-        exp1Time: "2022 – Hiện tại",
-        exp1Sub: "Vận hành hạ tầng hệ thống lõi & lưu trữ doanh nghiệp",
-        exp1Bullets: [
-          "Quản trị và giám sát hệ thống máy chủ vật lý, cụm ảo hóa VMware ESXi/vCenter và VDI.",
-          "Vận hành hệ thống lưu trữ SAN (IBM Storwize / FlashSystem), cấu hình LUN, Zoning và kiểm thử DR/Failover.",
-          "Triển khai giám sát tập trung (Zabbix, ELK), sao lưu dữ liệu định kỳ và viết script tự động hóa vận hành."
-        ],
-        secEdu: "Học vấn",
-        edu1School: "Tên Trường Đại Học",
-        edu1Time: "Năm tốt nghiệp",
-        edu1Major: "Chuyên ngành Công nghệ thông tin / Hệ thống thông tin"
-      },
+    const DATA = {
       en: {
-        pageTitle: "Your Full Name — System & Infrastructure Engineer",
-        name: "YOUR FULL NAME",
-        role: "System & Infrastructure Engineer",
-        location: "📍 Hanoi, Vietnam",
+        pageTitle: "Dang Phuong Dong — System & Infrastructure Engineer",
+        name: "DANG PHUONG DONG",
+        role: "System Admin / System & Infrastructure Engineer",
+        address: "Ha Noi, Viet Nam",
         printBtn: "Print / Save PDF",
-        secSummary: "Professional Summary",
+        secSummary: "PROFESSIONAL SUMMARY",
         summaryText:
-          "System Engineer with 4+ years of experience operating, optimizing, and troubleshooting enterprise IT infrastructure " +
-          "(physical servers, VMware virtualization, SAN storage, Linux/Windows Server, and infrastructure automation).",
-        secSkills: "Technical Skills",
-        skill1Title: "Virtualization & Storage",
-        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
-        skill2Title: "OS & Core Services",
-        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
-        skill3Title: "Cloud, Container & IaC",
-        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
-        skill4Title: "Languages",
-        skill4Body: "Technical English, Basic Conversational Mandarin",
-        secExp: "Work Experience",
-        exp1Role: "System Engineer — Company Name",
-        exp1Time: "2022 – Present",
-        exp1Sub: "Core enterprise systems & storage infrastructure operations",
-        exp1Bullets: [
-          "Administered and monitored physical servers, VMware ESXi/vCenter clusters, and virtual desktop (VDI) environments.",
-          "Operated SAN storage arrays (IBM Storwize / FlashSystem), configured LUNs and Zoning, and executed DR/Failover tests.",
-          "Implemented centralized monitoring (Zabbix, ELK), backup routines, and operational automation scripts."
-        ],
-        secEdu: "Education",
-        edu1School: "University Name",
-        edu1Time: "Graduation Year",
-        edu1Major: "B.Sc. in Information Technology / Information Systems"
-      }
-    };
-
-    function setLanguage(lang) {
-      const t = translations[lang] || translations.vi;
-      document.documentElement.lang = lang;
-      document.getElementById("page-title").textContent = t.pageTitle;
-      document.getElementById("name").textContent = t.name;
-      document.getElementById("role").textContent = t.role;
-      document.getElementById("location").textContent = t.location;
-      document.getElementById("btn-print").textContent = t.printBtn;
-      document.getElementById("sec-summary").textContent = t.secSummary;
-      document.getElementById("summary-text").textContent = t.summaryText;
-      document.getElementById("sec-skills").textContent = t.secSkills;
-      document.getElementById("skill-1-title").textContent = t.skill1Title;
-      document.getElementById("skill-1-body").textContent = t.skill1Body;
-      document.getElementById("skill-2-title").textContent = t.skill2Title;
-      document.getElementById("skill-2-body").textContent = t.skill2Body;
-      document.getElementById("skill-3-title").textContent = t.skill3Title;
-      document.getElementById("skill-3-body").textContent = t.skill3Body;
-      document.getElementById("skill-4-title").textContent = t.skill4Title;
-      document.getElementById("skill-4-body").textContent = t.skill4Body;
-      document.getElementById("sec-exp").textContent = t.secExp;
-      document.getElementById("exp-1-role").textContent = t.exp1Role;
-      document.getElementById("exp-1-time").textContent = t.exp1Time;
-      document.getElementById("exp-1-sub").textContent = t.exp1Sub;
-
-      const ul = document.getElementById("exp-1-bullets");
-      ul.innerHTML = "";
-      t.exp1Bullets.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        ul.appendChild(li);
-      });
-
-      document.getElementById("sec-edu").textContent = t.secEdu;
-      document.getElementById("edu-1-school").textContent = t.edu1School;
-      document.getElementById("edu-1-time").textContent = t.edu1Time;
-      document.getElementById("edu-1-major").textContent = t.edu1Major;
-
-      document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-
-      try {
-        localStorage.setItem("cv_lang", lang);
-      } catch (e) {}
-    }
-
-    (function initLang() {
-      let saved = "vi";
-      try {
-        saved = localStorage.getItem("cv_lang") || "vi";
-      } catch (e) {}
-      setLanguage(saved);
-    })();
-  </script>
-</body>
-</html>
+          "System Engineer with over 4 years of experience in administering, operating, optimizing, and troubleshooting " +
+          "enterprise IT infrastructure and network systems. Proficient in managing, tuning, and troubleshooting Linux " +
+          "and Windows environments, with solid networking knowledge and hands-on experience in deploying and operating " +
+          "VMware virtualization. Eager to join an international workplace to leverage foreign language skills while " +
+          "deepening server and infrastructure expertise.",
+        secExp: "WORK EXPERIENCE",
+        expTitle: "System Admin, FPT Securities Joint Stock Company",
+        expTime: "08/2022 - Present",
+        expBullets: [
+          "Set up and configured BIOS, ILO/IDRAC, RAID, firmware, storage, and networking; installed operating systems on physical servers. Monitored and troubleshot hardware issues,
