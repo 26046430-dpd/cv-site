@@ -234,6 +234,23 @@
         <div class="item-sub" id="edu-1-major">Chuyên ngành Công nghệ thông tin / Hệ thống thông tin</div>
       </div>
     </section>
+    
+    <section>
+      <h2 id="sec-lang">Ngoại ngữ</h2>
+      <div class="item">
+        <div class="item-header">
+          <span id="lang-1-uage">Tiếng Trung</span>
+        </div>
+        <div class="item-sub" id="lang-1-cert">HSK4</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span id="lang-2-uage">Tiếng Anh</span>
+        </div>
+        <div class="item-sub" id="lang-2-cert">Đọc hiểu tốt tài liệu kỹ thuật</div>
+      </div>
+    </section>
+
   </div>
 
   <script>
@@ -263,7 +280,11 @@
         secEdu: "Học vấn",
         edu1School: "Tên Trường Đại Học",
         edu1Time: "Năm tốt nghiệp",
-        edu1Major: "Chuyên ngành Công nghệ thông tin / Hệ thống thông tin"
+        edu1Major: "Chuyên ngành Công nghệ thông tin / Hệ thống thông tin",
+        lang-1-uage: "Tiếng Trung",
+        lang-1-cert: "HSK4",
+        lang-2-uage: "Tiếng Anh",
+        lang-2-cert: "Đọc hiểu tốt tài liệu kỹ thuật"
       },
       en: {
         pageTitle: "Your Full Name — System & Infrastructure Engineer",
@@ -287,7 +308,11 @@
         secEdu: "Education",
         edu1School: "University Name",
         edu1Time: "Graduation Year",
-        edu1Major: "B.Sc. in Information Technology / Information Systems"
+        edu1Major: "B.Sc. in Information Technology / Information Systems",
+        lang-1-uage: "Chinese",
+        lang-1-cert: "HSK4",
+        lang-2-uage: "English",
+        lang-2-cert: "Read/write technical documentation"
       }
     };
 
@@ -333,7 +358,12 @@
       document.getElementById("edu-1-school").textContent = t.edu1School;
       document.getElementById("edu-1-time").textContent = t.edu1Time;
       document.getElementById("edu-1-major").textContent = t.edu1Major;
-
+      
+      document.getElementById("lang-1-uage").textContent = t.secEdu;
+      document.getElementById("lang-1-cert").textContent = t.edu1School;
+      document.getElementById("lang-2-uage").textContent = t.edu1Time;
+      document.getElementById("lang-2-cert").textContent = t.edu1Major;
+      
       document.getElementById("btn-vi").classList.toggle("active", lang === "vi");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
 
