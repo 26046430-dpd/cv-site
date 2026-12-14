@@ -152,19 +152,6 @@
     .item-sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
     ul { padding-left: 20px; color: #334155; font-size: 15px; }
     li { margin-bottom: 6px; }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .skill-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-    .skill-box strong { display: block; margin-bottom: 4px; color: var(--text); }
     @media (max-width: 640px) {
       .container { padding: 24px 18px; }
       .hero-left { flex-direction: column; align-items: center; text-align: center; }
@@ -186,7 +173,7 @@
           <img
             id="big-photo-img"
             class="big-photo-img"
-            src="./photo.jpg"
+            src="./avatar.png"
             alt="Profile Photo"
           />
           <div id="big-photo-fallback" class="big-photo-fallback">CV</div>
@@ -222,28 +209,6 @@
     </section>
 
     <section>
-      <h2 id="sec-skills">Kỹ năng kỹ thuật</h2>
-      <div class="skills-grid">
-        <div class="skill-box">
-          <strong id="skill-1-title">Virtualization &amp; Storage</strong>
-          <span id="skill-1-body">VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM</span>
-        </div>
-        <div class="skill-box">
-          <strong id="skill-2-title">OS &amp; Core Services</strong>
-          <span id="skill-2-body">Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy</span>
-        </div>
-        <div class="skill-box">
-          <strong id="skill-3-title">Cloud, Container &amp; IaC</strong>
-          <span id="skill-3-body">Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh</span>
-        </div>
-        <div class="skill-box">
-          <strong id="skill-4-title">Ngôn ngữ &amp; Giao tiếp</strong>
-          <span id="skill-4-body">Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản</span>
-        </div>
-      </div>
-    </section>
-
-    <section>
       <h2 id="sec-exp">Kinh nghiệm làm việc</h2>
       <div class="item">
         <div class="item-header">
@@ -272,7 +237,7 @@
   </div>
 
   <script>
-    const PHOTO_SRC = "./photo.jpg";
+    const PHOTO_SRC = "./avatar.jpg";
     const PHOTO_INITIALS = "CV";
 
     const translations = {
@@ -286,15 +251,6 @@
         summaryText:
           "Kỹ sư hệ thống với hơn 4 năm kinh nghiệm vận hành, tối ưu và xử lý sự cố hạ tầng CNTT doanh nghiệp " +
           "(Server vật lý, Ảo hóa VMware, SAN Storage, Linux/Windows Server và Tự động hóa hạ tầng).",
-        secSkills: "Kỹ năng kỹ thuật",
-        skill1Title: "Virtualization & Storage",
-        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
-        skill2Title: "OS & Core Services",
-        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
-        skill3Title: "Cloud, Container & IaC",
-        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
-        skill4Title: "Ngôn ngữ & Giao tiếp",
-        skill4Body: "Tiếng Anh kỹ thuật, Tiếng Trung giao tiếp cơ bản",
         secExp: "Kinh nghiệm làm việc",
         exp1Role: "System Engineer — Tên Công Ty",
         exp1Time: "2022 – Hiện tại",
@@ -319,15 +275,6 @@
         summaryText:
           "System Engineer with 4+ years of experience operating, optimizing, and troubleshooting enterprise IT infrastructure " +
           "(physical servers, VMware virtualization, SAN storage, Linux/Windows Server, and infrastructure automation).",
-        secSkills: "Technical Skills",
-        skill1Title: "Virtualization & Storage",
-        skill1Body: "VMware ESXi / vCenter, Horizon VDI, IBM FlashSystem / Storwize SAN, DRAID, Oracle ASM",
-        skill2Title: "OS & Core Services",
-        skill2Body: "Linux (RHEL/Ubuntu), Windows Server, Active Directory, DNS, DHCP, GPO, HAProxy",
-        skill3Title: "Cloud, Container & IaC",
-        skill3Body: "Docker, Kubernetes, Terraform (OCI), Zabbix, ELK Stack, Wazuh",
-        skill4Title: "Languages",
-        skill4Body: "Technical English, Basic Conversational Mandarin",
         secExp: "Work Experience",
         exp1Role: "System Engineer — Company Name",
         exp1Time: "2022 – Present",
@@ -369,15 +316,6 @@
       document.getElementById("btn-print").textContent = t.printBtn;
       document.getElementById("sec-summary").textContent = t.secSummary;
       document.getElementById("summary-text").textContent = t.summaryText;
-      document.getElementById("sec-skills").textContent = t.secSkills;
-      document.getElementById("skill-1-title").textContent = t.skill1Title;
-      document.getElementById("skill-1-body").textContent = t.skill1Body;
-      document.getElementById("skill-2-title").textContent = t.skill2Title;
-      document.getElementById("skill-2-body").textContent = t.skill2Body;
-      document.getElementById("skill-3-title").textContent = t.skill3Title;
-      document.getElementById("skill-3-body").textContent = t.skill3Body;
-      document.getElementById("skill-4-title").textContent = t.skill4Title;
-      document.getElementById("skill-4-body").textContent = t.skill4Body;
       document.getElementById("sec-exp").textContent = t.secExp;
       document.getElementById("exp-1-role").textContent = t.exp1Role;
       document.getElementById("exp-1-time").textContent = t.exp1Time;
